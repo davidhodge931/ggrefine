@@ -389,18 +389,18 @@ update_darks <- function(
 #' @examples
 #' \dontrun{
 #' # Update fixed geom colour and fill
-#' update_palette(fixed = "steelblue")
+#' update_palettes(fixed = "steelblue")
 #'
 #' # Update only the fill of fixed geoms
-#' update_palette(fixed = "steelblue", aesthetic = "fill")
+#' update_palettes(fixed = "steelblue", aesthetic = "fill")
 #'
 #' # Update discrete palette for colour only
-#' update_palette(discrete = scales::pal_hue(), aesthetic = "colour")
+#' update_palettes(discrete = scales::pal_hue(), aesthetic = "colour")
 #'
 #' # Update continuous palette for both colour and fill
-#' update_palette(continuous = scales::pal_viridis())
+#' update_palettes(continuous = scales::pal_viridis())
 #' }
-update_palette <- function(
+update_palettes <- function(
     fixed = NULL,
     discrete = NULL,
     continuous = NULL,

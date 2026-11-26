@@ -23,7 +23,7 @@ export(theme_lights)
 export(update_darks)
 export(update_greys)
 export(update_lights)
-export(update_palette)
+export(update_palettes)
 export(update_panel_heights)
 export(update_panel_widths)
 importFrom(rlang,

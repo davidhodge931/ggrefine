@@ -1,6 +1,7 @@
 # ggrefine 1.0.9000
 
 * Renamed scale/aes functions back.
+* Renamed `update_palette` to `update_palettes`.
 * Lightened axis line colour defaults.
 
 # ggrefine 1.0.0

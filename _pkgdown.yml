@@ -11,9 +11,6 @@ reference:
   - set_lights
   - set_greys
   - set_darks
-  - update_lights
-  - update_greys
-  - update_darks
 - title: Aesthetic
 - contents:
   - starts_with("aes_")
@@ -25,7 +22,7 @@ reference:
   - contains("refine_")
 - title: Update
 - contents:
-  - update_palette
+  - update_palettes
   - starts_with("update_panel_")
 - title: Other
 - contents:
