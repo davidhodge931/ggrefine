@@ -1,4 +1,4 @@
-# ggrefine 1.0.9000
+# ggrefine 2.0.0
 
 * Renamed scale/aes functions back.
 * Renamed `update_palette` to `update_palettes`.

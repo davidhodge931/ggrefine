@@ -11,7 +11,10 @@ reference:
   - set_lights
   - set_greys
   - set_darks
-- title: Aesthetic
+  - update_lights
+  - update_greys
+  - update_darks
+- title: Aestheticde
 - contents:
   - starts_with("aes_")
 - title: Scale
