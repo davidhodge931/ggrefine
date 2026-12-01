@@ -36,9 +36,8 @@ update_panel_widths(unit(7.5, "cm"))
 p <- mpg |>
   ggplot() +
   aes(x = hwy) +
-  geom_histogram() +
+  geom_histogram(aes_blend()) +
   scale_y_zero() + 
-  scale_fill_blend_discrete() +
   refine_axis_grid()
 
 p + labs(title = "theme_lights")
@@ -95,8 +94,7 @@ avoid thinking about this.
 penguins |>
   ggrefine() +
   aes(x = flipper_len, y = body_mass, fill = I(jumble::pink)) +
-  geom_point() +
-  scale_fill_blend_discrete() +
+  geom_point(aes_blend()) +
   refine_axis_grid()
 #> Warning: Removed 2 rows containing missing values or values outside the scale range
 #> (`geom_point()`).
@@ -110,8 +108,7 @@ penguins |>
 penguins |>
   ggrefine() +
   aes(x = flipper_len, y = body_mass, fill = species) +
-  geom_point() +
-  scale_fill_blend_discrete() +
+  geom_point(aes_blend()) +
   refine_axis_grid()
 #> Warning: Removed 2 rows containing missing values or values outside the scale range
 #> (`geom_point()`).
@@ -127,9 +124,8 @@ p <- mpg |>
   dplyr::mutate(class = forcats::fct_reorder(class, n)) |>
   ggrefine() + 
   aes(x = n, y = class, label = n) +
-  geom_col(width = 0.7) +
+  geom_col(aes_blend(), width = 0.7) +
   scale_x_zero() +
-  scale_fill_blend_discrete() + 
   refine_axis_grid(discrete = "y")
 
 p +
@@ -141,7 +137,7 @@ p +
 ``` r
 
 
-update_palette(fixed = jumble::navy)
+update_palettes(fixed = jumble::navy)
 
 p +
   geom_text(aes_contrast(), hjust = 1.25) 
@@ -152,7 +148,7 @@ p +
 ``` r
 
 
-update_palette(discrete = jumble::jumble)
+update_palettes(discrete = jumble::jumble)
 
 p +
   aes(fill = class) +

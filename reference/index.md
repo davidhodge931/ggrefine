@@ -13,7 +13,7 @@
 - [`update_greys()`](update_greys.md) : update_greys
 - [`update_darks()`](update_darks.md) : update_darks
 
-## Aesthetic
+## Aestheticde
 
 - [`aes_blend()`](aes_blend.md) : Derive an aesthetic by blending the
   other one
@@ -49,8 +49,8 @@
 
 ## Update
 
-- [`update_palette()`](update_palette.md) : Update colour/fill palettes
-  or fixed geom colour/fill
+- [`update_palettes()`](update_palettes.md) : Update colour/fill
+  palettes or fixed geom colour/fill
 - [`update_panel_heights()`](update_panel_heights.md) : Update panel
   heights in the current ggplot theme
 - [`update_panel_widths()`](update_panel_widths.md) : Update panel
