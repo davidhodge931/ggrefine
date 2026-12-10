@@ -55,3 +55,6 @@ at least one axis is discrete.}
 \item{drop}{Removes all panel gridlines.}
 }
 }
+\seealso{
+The \pkg{ggeasy} package provides an alternative approach.
+}

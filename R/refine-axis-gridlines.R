@@ -412,6 +412,9 @@
 #'   `"drop"`. Default `"drift"`.
 #'
 #' @return A ggplot2 theme object.
+#'
+#' @seealso The \pkg{ggeasy} package provides an alternative approach.
+#'
 #' @export
 refine_axis_gridlines <- function(
     discrete = "none",
