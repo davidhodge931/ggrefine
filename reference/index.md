@@ -43,8 +43,8 @@
 
 ## Refine
 
-- [`refine_axis_grid()`](refine_axis_grid.md) : Refine plot axes and
-  panel grid
+- [`refine_axis_gridlines()`](refine_axis_gridlines.md) : Refine plot
+  axes and panel gridlines
 - [`refine_legend()`](refine_legend.md) : Move Legend
 
 ## Update
