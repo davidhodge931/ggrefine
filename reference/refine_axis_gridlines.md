@@ -87,4 +87,5 @@ A ggplot2 theme object.
 
 ## See also
 
-The ggeasy package provides an alternative approach.
+The ggeasy package provides complementary functions to easily adjust
+axes and gridlines among other aspects of the theme.
