@@ -30,10 +30,9 @@ gives \code{"y"}, otherwise \code{"x"}.}
 A ggplot2 theme object.
 }
 \description{
-A single entry point over the \code{axis} x \code{gridlines} combinations previously
-exposed as sixteen separate \verb{refine_*_*()} functions. Those functions still
-exist internally (e.g. \code{.refine_modern_drift()}) and do the actual work;
-this function just dispatches to the right one.
+Refines a ggplot2 theme by removing selected axis elements and panel
+gridlines. Combine an \code{axis} style with a \code{gridlines} style, and tell the
+function which axes are discrete.
 }
 \details{
 \code{axis} controls what happens to axis lines, ticks, text, and titles:
@@ -56,6 +55,6 @@ at least one axis is discrete.}
 }
 }
 \seealso{
-The \pkg{ggeasy} package provides complementary functions to easily
-adjust axes and gridlines among other aspects of the theme.
+The \pkg{ggeasy} package is an alternative, e.g.
+\code{ggeasy::easy_remove_axes()} and \code{ggeasy::easy_remove_gridlines()}.
 }
