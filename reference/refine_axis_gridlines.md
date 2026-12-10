@@ -84,3 +84,7 @@ A ggplot2 theme object.
 - drop:
 
   Removes all panel gridlines.
+
+## See also
+
+The ggeasy package provides an alternative approach.
