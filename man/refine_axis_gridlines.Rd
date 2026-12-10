@@ -56,5 +56,6 @@ at least one axis is discrete.}
 }
 }
 \seealso{
-The \pkg{ggeasy} package provides an alternative approach.
+The \pkg{ggeasy} package provides complementary functions to easily
+adjust axes and gridlines among other aspects of the theme.
 }

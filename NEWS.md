@@ -1,6 +1,6 @@
 # ggrefine (development)
 
-* Renamed `refine_axis_grid` to `refine_axis_gridlines`. 
+* Renamed `refine_axis_grid` to `refine_axis_gridlines`, and changed argument names. 
 
 # ggrefine 2.0.0
 

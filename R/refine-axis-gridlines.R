@@ -413,7 +413,8 @@
 #'
 #' @return A ggplot2 theme object.
 #'
-#' @seealso The \pkg{ggeasy} package provides an alternative approach.
+#' @seealso The \pkg{ggeasy} package provides complementary functions to easily
+#' adjust axes and gridlines among other aspects of the theme.
 #'
 #' @export
 refine_axis_gridlines <- function(
