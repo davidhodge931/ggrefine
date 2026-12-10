@@ -1,9 +1,8 @@
 # Refine plot axes and panel gridlines
 
-A single entry point over the `axis` x `gridlines` combinations
-previously exposed as sixteen separate `refine_*_*()` functions. Those
-functions still exist internally (e.g. `.refine_modern_drift()`) and do
-the actual work; this function just dispatches to the right one.
+Refines a ggplot2 theme by removing selected axis elements and panel
+gridlines. Combine an `axis` style with a `gridlines` style, and tell
+the function which axes are discrete.
 
 ## Usage
 
@@ -87,5 +86,5 @@ A ggplot2 theme object.
 
 ## See also
 
-The ggeasy package provides complementary functions to easily adjust
-axes and gridlines among other aspects of the theme.
+The ggeasy package is an alternative, e.g. `ggeasy::easy_remove_axes()`
+and `ggeasy::easy_remove_gridlines()`.
