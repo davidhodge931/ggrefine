@@ -1,3 +1,7 @@
+# ggrefine (development)
+
+* Renamed `refine_axis_grid` to `refine_axis_gridlines`. 
+
 # ggrefine 2.0.0
 
 * Renamed scale/aes functions back.

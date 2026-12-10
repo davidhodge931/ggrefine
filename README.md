@@ -45,7 +45,7 @@ p <- mpg |>
   aes(x = hwy) +
   geom_histogram(aes_blend()) +
   scale_y_zero() + 
-  refine_axis_grid()
+  refine_axis_gridlines(gridlines = "flow")
 
 p + labs(title = "theme_lights")
 #> `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
@@ -95,7 +95,7 @@ penguins |>
   ggrefine() +
   aes(x = flipper_len, y = body_mass, fill = I(jumble::pink)) +
   geom_point(aes_blend()) +
-  refine_axis_grid()
+  refine_axis_gridlines()
 #> Warning: Removed 2 rows containing missing values or values outside the scale range
 #> (`geom_point()`).
 ```
@@ -108,7 +108,7 @@ penguins |>
   ggrefine() +
   aes(x = flipper_len, y = body_mass, fill = species) +
   geom_point(aes_blend()) +
-  refine_axis_grid()
+  refine_axis_gridlines()
 #> Warning: Removed 2 rows containing missing values or values outside the scale range
 #> (`geom_point()`).
 ```
@@ -124,7 +124,7 @@ p <- mpg |>
   aes(x = n, y = class, label = n) +
   geom_col(aes_blend(), width = 0.7) +
   scale_x_zero() +
-  refine_axis_grid(discrete = "y")
+  refine_axis_gridlines(discrete = "y")
 
 p +
   geom_text(aes_contrast(), hjust = 1.25)

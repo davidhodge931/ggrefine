@@ -110,13 +110,13 @@
 # Axis policies (prefixes)
 # ------------------------------------------------------------------------------
 
-.apply_axis_policy <- function(theme, axis_mode, discrete, orientation) {
-  axis_mode <- rlang::arg_match(
-    axis_mode,
+.apply_axis_policy <- function(theme, axis, discrete, orientation) {
+  axis <- rlang::arg_match(
+    axis,
     c("classic", "modern", "minimal", "void")
   )
 
-  if (axis_mode == "classic") {
+  if (axis == "classic") {
     if (discrete %in% c("x", "both")) {
       theme <- theme + .remove_x_axis_ticks()
     }
@@ -128,7 +128,7 @@
     return(theme)
   }
 
-  if (axis_mode == "modern") {
+  if (axis == "modern") {
     if (orientation == "x") {
       theme <- theme +
         .remove_y_axis_line() +
@@ -152,7 +152,7 @@
     return(theme)
   }
 
-  if (axis_mode == "minimal") {
+  if (axis == "minimal") {
     theme <- theme +
       .remove_x_axis_line() +
       .remove_y_axis_line() +
@@ -162,7 +162,7 @@
     return(theme)
   }
 
-  if (axis_mode == "void") {
+  if (axis == "void") {
     theme <- theme +
       .remove_x_axis_line() +
       .remove_y_axis_line() +
@@ -180,20 +180,20 @@
 }
 
 # ------------------------------------------------------------------------------
-# Grid policies (suffixes)
+# Gridline policies (suffixes)
 # ------------------------------------------------------------------------------
 
-.apply_grid_policy <- function(theme, grid_mode, discrete, orientation) {
-  grid_mode <- rlang::arg_match(
-    grid_mode,
+.apply_gridlines_policy <- function(theme, gridlines, discrete, orientation) {
+  gridlines <- rlang::arg_match(
+    gridlines,
     c("keep", "drift", "flow", "drop")
   )
 
-  if (grid_mode == "keep") {
+  if (gridlines == "keep") {
     return(theme)
   }
 
-  if (grid_mode == "drift") {
+  if (gridlines == "drift") {
     if (discrete != "none") {
       if (orientation == "x") {
         theme <- theme + .remove_x_panel_grid()
@@ -207,7 +207,7 @@
     return(theme)
   }
 
-  if (grid_mode == "flow") {
+  if (gridlines == "flow") {
     if (orientation == "x") {
       theme <- theme + .remove_x_panel_grid()
     }
@@ -219,7 +219,7 @@
     return(theme)
   }
 
-  if (grid_mode == "drop") {
+  if (gridlines == "drop") {
     theme <- theme +
       .remove_x_panel_grid() +
       .remove_y_panel_grid()
@@ -234,21 +234,21 @@
 # Composition helper
 # ------------------------------------------------------------------------------
 
-.compose_refine <- function(axis_mode, grid_mode, discrete, orientation) {
+.compose_refine <- function(axis, gridlines, discrete, orientation) {
   args <- .validate_refine_args(discrete = discrete, orientation = orientation)
 
   theme <- ggplot2::theme()
 
   theme <- .apply_axis_policy(
     theme = theme,
-    axis_mode = axis_mode,
+    axis = axis,
     discrete = args$discrete,
     orientation = args$orientation
   )
 
-  theme <- .apply_grid_policy(
+  theme <- .apply_gridlines_policy(
     theme = theme,
-    grid_mode = grid_mode,
+    gridlines = gridlines,
     discrete = args$discrete,
     orientation = args$orientation
   )
@@ -261,9 +261,9 @@
 #
 # These were previously individually exported (refine_classic_keep,
 # refine_modern_drift, etc). They are now internal implementation details,
-# dispatched to by the exported refine_axis_grid() below. Kept as separate
-# functions (rather than inlined) so each axis_style/grid_style combination
-# stays independently readable, documented, and testable.
+# dispatched to by the exported refine_axis_gridlines() below. Kept as separate
+# functions (rather than inlined) so each axis/gridlines combination stays
+# independently readable, documented, and testable.
 # ------------------------------------------------------------------------------
 
 # -- classic family -----------------------------------------------------------
@@ -374,14 +374,14 @@
 # Exported master function
 # ------------------------------------------------------------------------------
 
-#' Refine plot axes and panel grid
+#' Refine plot axes and panel gridlines
 #'
-#' A single entry point over the `axis_mode` x `grid_mode` combinations
-#' previously exposed as sixteen separate `refine_*_*()` functions. Those
-#' functions still exist internally (e.g. `.refine_modern_drift()`) and do
-#' the actual work; this function just dispatches to the right one.
+#' A single entry point over the `axis` x `gridlines` combinations previously
+#' exposed as sixteen separate `refine_*_*()` functions. Those functions still
+#' exist internally (e.g. `.refine_modern_drift()`) and do the actual work;
+#' this function just dispatches to the right one.
 #'
-#' `axis_mode` controls what happens to axis lines, ticks, text, and titles:
+#' `axis` controls what happens to axis lines, ticks, text, and titles:
 #' \describe{
 #'   \item{classic}{Removes ticks on discrete axes only.}
 #'   \item{modern}{Like `classic`, plus removes the axis line and ticks on
@@ -391,7 +391,7 @@
 #'   \item{void}{Like `minimal`, plus removes all axis text and titles.}
 #' }
 #'
-#' `grid_mode` controls what happens to panel gridlines:
+#' `gridlines` controls what happens to panel gridlines:
 #' \describe{
 #'   \item{keep}{Leaves panel gridlines unchanged.}
 #'   \item{drift}{Removes gridlines on the orientation axis, but only when
@@ -403,35 +403,33 @@
 #' @param discrete Character. Which axes should be treated as discrete for
 #'   refinement purposes: `"none"`, `"x"`, `"y"`, or `"both"`. Default `"none"`.
 #' @param orientation Character. The primary axis of interest: `"x"` or
-#'   `"y"`. Affects `grid_mode` values `"drift"` and `"flow"`. If `NULL`
-#'   (default), it is inferred from `discrete`: `"y"` gives `"y"`, otherwise
-#'   `"x"`.
-#' @param ... For trailing comma support.
-#' @param axis_mode Character. One of `"modern"`, `"minimal"`, `"classic"` `"void"`. Default `"modern"`.
-#'
-#' @param grid_mode Character. One of `"flow"`, `"drift"`, `"keep"`, `"drop"`. Default
-#' `"flow"`.
+#'   `"y"`. Affects `axis = "modern"` and `gridlines` values `"drift"` and
+#'   `"flow"`. If `NULL` (default), it is inferred from `discrete`: `"y"`
+#'   gives `"y"`, otherwise `"x"`.
+#' @param axis Character. One of `"modern"`, `"classic"`, `"minimal"`, or
+#'   `"void"`. Default `"modern"`.
+#' @param gridlines Character. One of `"drift"`, `"keep"`, `"flow"`, or
+#'   `"drop"`. Default `"drift"`.
 #'
 #' @return A ggplot2 theme object.
 #' @export
-refine_axis_grid <- function(
+refine_axis_gridlines <- function(
     discrete = "none",
     orientation = NULL,
-    ...,
-    axis_mode = "modern",
-    grid_mode = "flow"
+    axis = "modern",
+    gridlines = "drift"
 ) {
-  axis_mode <- rlang::arg_match(
-    axis_mode,
+  axis <- rlang::arg_match(
+    axis,
     c("classic", "modern", "minimal", "void")
   )
-  grid_mode <- rlang::arg_match(
-    grid_mode,
+  gridlines <- rlang::arg_match(
+    gridlines,
     c("keep", "drift", "flow", "drop")
   )
 
   refine_fn <- get(
-    paste0(".refine_", axis_mode, "_", grid_mode),
+    paste0(".refine_", axis, "_", gridlines),
     mode = "function"
   )
 
